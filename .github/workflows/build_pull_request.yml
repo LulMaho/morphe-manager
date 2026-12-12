@@ -120,3 +120,5 @@ jobs:
         with:
           archive: false
           path: ${{ steps.fork_check.outputs.apk_dir }}/*.apk
+
+# Re-trigger Android 7 compatibility build after enabling GitHub Actions.

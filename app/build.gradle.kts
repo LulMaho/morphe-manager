@@ -260,8 +260,8 @@ android {
     }
 
     defaultConfig {
-        applicationId = "app.morphe.manager"
-        minSdk = 26
+        applicationId = "app.morphe.manager.legacy"
+        minSdk = 24
 
         versionName = version.toString()
 

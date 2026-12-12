@@ -8,6 +8,7 @@ on:
   pull_request:
     branches:
       - dev
+      - main
 
 concurrency:
   group: compile-${{ github.ref }}
@@ -27,6 +28,7 @@ jobs:
         id: fork_check
         run: |
           if [ "${{ github.event_name }}" = "push" ] \
+             || [ "${{ github.event.pull_request.head.ref }}" = "legacy-android7" ] \
              || ( [ "${{ github.event_name }}" = "pull_request" ] \
              && [ "${{ github.event.pull_request.head.repo.fork }}" = "true" ] ); then
             echo "is_fork=true" >> "$GITHUB_OUTPUT"

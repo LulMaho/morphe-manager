@@ -2,9 +2,13 @@ name: Build pull request
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - legacy-android7
   pull_request:
     branches:
       - dev
+      - main
 
 concurrency:
   group: compile-${{ github.ref }}
@@ -23,8 +27,10 @@ jobs:
       - name: Determine if PR is from a fork
         id: fork_check
         run: |
-          if [ "${{ github.event_name }}" = "pull_request" ] \
-             && [ "${{ github.event.pull_request.head.repo.fork }}" = "true" ]; then
+          if [ "${{ github.event_name }}" = "push" ] \
+             || [ "${{ github.event.pull_request.head.ref }}" = "legacy-android7" ] \
+             || ( [ "${{ github.event_name }}" = "pull_request" ] \
+             && [ "${{ github.event.pull_request.head.repo.fork }}" = "true" ] ); then
             echo "is_fork=true" >> "$GITHUB_OUTPUT"
             echo "gradle_task=assembleDebug" >> "$GITHUB_OUTPUT"
             echo "apk_dir=app/build/outputs/apk/debug" >> "$GITHUB_OUTPUT"
@@ -114,3 +120,5 @@ jobs:
         with:
           archive: false
           path: ${{ steps.fork_check.outputs.apk_dir }}/*.apk
+
+# Re-trigger Android 7 compatibility build after enabling GitHub Actions.
